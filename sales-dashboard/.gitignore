@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# Generated sales data and the accounts database (sessions, saved dashboards)
+data/
+.env
+package-lock.json

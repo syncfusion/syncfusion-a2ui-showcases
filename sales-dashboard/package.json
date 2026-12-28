@@ -1,0 +1,22 @@
+{
+  "name": "syncfusion-a2ui-sales",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server"
+  ],
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "seed": "npm run seed -w server",
+    "accounts": "npm run accounts -w server",
+    "start": "npm start -w server",
+    "benchmark": "npm run benchmark -w server",
+    "typecheck": "npm run typecheck -w shared && npm run typecheck -w server && npm --prefix web run typecheck",
+    "build": "npm --prefix web run build",
+    "serve": "npm run build && npm start",
+    "verify": "npm run typecheck && npm run build"
+  }
+}

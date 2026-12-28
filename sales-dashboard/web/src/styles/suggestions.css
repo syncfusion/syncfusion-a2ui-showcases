@@ -1,0 +1,46 @@
+/* AI Builder suggestions: a heading and a vertical list of chips. Each chip has an icon tile tinted by its kind, the
+   suggestion text, and a hint line saying what clicking it does. Kinds: change (blue), drill (violet), compare (teal),
+   export (green), explain (amber). */
+.sg-head {
+  margin: 0 0 4px; font-family: var(--font-heading); font-size: 10px; font-weight: 700; line-height: 1.4;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.sg-list { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; list-style: none; }
+
+.sg-item {
+  --sg-tint: var(--accent); --sg-tint-50: var(--accent-50);
+  display: flex; align-items: center; gap: 7px; width: 100%; padding: 3px 7px 3px 4px; border: 1px solid var(--line);
+  border-radius: 9px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.3;
+  text-align: left; cursor: pointer; animation: sg-item-in .22s ease-out both;
+  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.sg-item:nth-child(2) { animation-delay: .04s; }
+.sg-item:nth-child(3) { animation-delay: .08s; }
+.sg-item:nth-child(4) { animation-delay: .12s; }
+.sg-item:hover { border-color: color-mix(in srgb, var(--sg-tint) 40%, var(--line)); background: color-mix(in srgb, var(--sg-tint-50) 45%, #fff); box-shadow: 0 6px 16px -12px rgba(15, 23, 42, .35); }
+.sg-item:active { transform: translateY(1px); }
+.sg-item:focus-visible { outline: 2px solid var(--sg-tint); outline-offset: 2px; }
+.sg-item:disabled, .sg-item[aria-disabled='true'] { cursor: default; opacity: .55; box-shadow: none; background: #fff; border-color: var(--line); transform: none; }
+
+.sg-ico {
+  display: inline-flex; flex: 0 0 20px; align-items: center; justify-content: center; width: 20px; height: 20px;
+  border-radius: 6px; background: var(--sg-tint-50); color: var(--sg-tint);
+}
+.sg-ico svg.i { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sg-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg-go { flex: none; display: inline-flex; color: #a3adc2; transition: color .15s, transform .15s; }
+.sg-go svg.i { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sg-item:hover .sg-go { color: var(--sg-tint); transform: translateX(2px); }
+.sg-item small { display: block; font-size: 11.5px; font-weight: 500; line-height: 1.35; color: var(--ink-3); }
+
+.sg-item.k-change { --sg-tint: #2457e6; --sg-tint-50: #eef3ff; }
+.sg-item.k-drill { --sg-tint: #6d28d9; --sg-tint-50: #f3edff; }
+.sg-item.k-compare { --sg-tint: #0f766e; --sg-tint-50: #e6f6f4; }
+.sg-item.k-export { --sg-tint: #0b7a4c; --sg-tint-50: #e6f6ee; }
+.sg-item.k-explain { --sg-tint: #b45309; --sg-tint-50: #fdf3e3; }
+
+@keyframes sg-item-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sg-item { animation: none; transition: none; }
+}

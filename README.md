@@ -1,6 +1,11 @@
 # Syncfusion A2UI Showcases
 
-Production-ready demonstration applications showcasing the **A2UI (AI-to-UI) protocol** with Syncfusion components. Each showcase demonstrates end-to-end integration between AI agents (Python) and modern web clients (React/Vite).
+Demonstration applications showcasing the **A2UI (AI-to-UI) protocol** with Syncfusion components. Each showcase connects an AI backend to a React web client that renders the generated interface with Syncfusion components:
+
+| Showcase | Backend | Client | AI provider |
+| --- | --- | --- | --- |
+| [Flight Booking](flight-booking/) | Python agent (A2A protocol) | React + Vite | OpenRouter, OpenAI, Anthropic, Gemini or Azure OpenAI |
+| [Sales Dashboard](sales-dashboard/) | Node.js server (A2UI over Server-Sent Events) | React + Vite | Azure OpenAI |
 
 ## What is A2UI?
 
@@ -24,7 +29,9 @@ Production-ready demonstration applications showcasing the **A2UI (AI-to-UI) pro
 └─────────────────┘                                └──────────────────┘
 ```
 
-**Key Components:**
+The diagram shows the Flight Booking showcase. The Sales Dashboard uses a Node.js server instead of a Python agent: one service that serves the web app and streams A2UI messages to the browser over Server-Sent Events; see [its README](sales-dashboard/README.md) for its architecture.
+
+**Key Components (Flight Booking):**
 - **Agent (Backend)**: Python-based AI agent using the Syncfusion A2UI Agent ADK
 - **Client (Frontend)**: React application with Syncfusion EJ2 components and A2UI renderer
 - **Communication**: A2A (Agent-to-Agent) protocol over HTTP/JSON-RPC
@@ -44,11 +51,20 @@ Production-ready demonstration applications showcasing the **A2UI (AI-to-UI) pro
   - [Agent Setup Guide](flight-booking/agent/README.md)
   - [Client Setup Guide](flight-booking/client/react/README.md)
 
+### 2. Sales Dashboard (Northwind Retail)
+**AI-generated sales dashboards** over a sample retail database of 100,000 orders.
+
+- **Server**: Node.js 24 with an embedded PostgreSQL database (PGlite); no database install or Docker needed
+- **Client**: React 19 + Vite + TypeScript, with the Syncfusion A2UI React renderer (`@syncfusion/ej2-react-a2ui`)
+- **AI**: Azure OpenAI designs the layout; the server checks every component and fills the numbers from typed, read-only queries, so sales data never reaches the model
+- **Features**: Streaming dashboards, follow-up edits with undo and version history, charts, doughnuts, data grid, heatmap and pivot table, saved and shared dashboards, three sample accounts with different data scopes, Excel and CSV export, a build log showing every A2UI message
+- **Documentation**: [Setup and reference guide](sales-dashboard/README.md)
+
 ---
 
 ## Prerequisites
 
-### For All Showcases
+### Flight Booking
 
 #### Agent (Python Backend)
 - **Python**: 3.10 or higher (3.11+ recommended)
@@ -65,6 +81,12 @@ Production-ready demonstration applications showcasing the **A2UI (AI-to-UI) pro
 - **npm**: v8 or higher
 - **Modern browser**: Chrome, Edge, Firefox, or Safari
 
+### Sales Dashboard
+- **Node.js**: 24.7 or higher (the server runs TypeScript directly and uses Node's built-in argon2 hashing)
+- **Azure OpenAI**: an endpoint, an API key and a model deployment. Without them the reference dashboard still works, but questions can't be answered
+- **Syncfusion license key** (optional): without one, Syncfusion components show the trial banner
+- **Modern browser**: Chrome, Edge, Firefox, or Safari
+
 ---
 
 ## Quick Start
@@ -75,8 +97,8 @@ Production-ready demonstration applications showcasing the **A2UI (AI-to-UI) pro
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/syncfusion/syncfusion-a2ui-showcase.git
-cd syncfusion-a2ui-showcase
+git clone https://github.com/syncfusion/syncfusion-a2ui-showcases.git
+cd syncfusion-a2ui-showcases
 
 # 2. Set up the Python agent (Terminal 1)
 cd flight-booking/agent
@@ -99,10 +121,32 @@ npm run dev
 
 > For troubleshooting, see each sub-project's README:
 > [Agent →](flight-booking/agent/README.md)  ·  [Client →](flight-booking/client/react/README.md)
-> 
->
 
-### General Workflow
+### Sales Dashboard setup
+
+Run these from the `sales-dashboard` folder.
+
+```bash
+# 1. Install the server and the web app
+cd sales-dashboard
+npm install
+npm --prefix web install
+
+# 2. Configure: copy the template and fill in the Azure OpenAI settings
+cp .env.example .env
+
+# 3. Build the sample sales database in data/pgdata (once, about 12 s)
+npm run seed
+
+# 4. Build the web app and start the server -> http://127.0.0.1:8787
+npm run serve
+```
+
+One server runs the whole app: the API and the built web app, on one port. After the first build, `npm start` is enough until the web code changes. To work on the web app with live reload, run `npm --prefix web run dev` alongside the server and open http://localhost:5174.
+
+Open http://127.0.0.1:8787, choose an account (Sales leader, Regional manager or Developer) and sign in. See the [Sales Dashboard README](sales-dashboard/README.md) for the settings, commands and API.
+
+### General Workflow (Flight Booking)
 
 ```
 Terminal 1: Agent (Python)        Terminal 2: Client (React)
@@ -128,6 +172,8 @@ Each showcase has detailed setup guides:
 ---
 
 ## Common Setup Patterns
+
+These patterns apply to the Python-agent showcases (Flight Booking). The Sales Dashboard is set up as shown above.
 
 ### Agent Setup (Python)
 
@@ -186,6 +232,32 @@ VITE v5.4.0  ready in 125 ms
 ---
 
 ## Environment Configuration
+
+### Sales Dashboard
+
+Set in `sales-dashboard/.env`; [`.env.example`](sales-dashboard/.env.example) lists every setting with a description. The main ones:
+
+```env
+AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
+AZURE_OPENAI_API_KEY=your-key-here
+AZURE_OPENAI_INTENT_DEPLOYMENT=your-deployment
+AZURE_OPENAI_DASHBOARD_DEPLOYMENT=your-deployment
+
+# Address and port of the server (API and web app). 0.0.0.0 accepts other machines.
+HOST=127.0.0.1
+PORT=8787
+
+# role: one-click sign-in by account; password: email and password (use on a shared server)
+DEMO_SIGN_IN=role
+
+# Limits on AI requests, to control cost
+AI_REQUESTS_PER_MINUTE=6
+AI_REQUESTS_PER_DAY=120
+AI_REQUESTS_PER_DAY_TOTAL=1000
+
+# Optional, read by the web app
+SYNCFUSION_LICENSE_KEY=your-license-key
+```
 
 ### Agent Environment Variables
 
@@ -278,12 +350,20 @@ lsof -ti:10006 | xargs kill -9
 2. Verify API keys are set (no quotes, no spaces)
 3. Restart the agent after editing `.env`
 
+#### ❌ Sales Dashboard: "The database … has no as-of date"
+
+**Solution**: Build the sample data once with `npm run seed` in `sales-dashboard`, then start the server again.
+
+#### ❌ Sales Dashboard: "Too many AI requests"
+
+**Solution**: The server limits AI requests per account to control cost. Wait for the time shown, or raise the limits in `.env` (`AI_REQUESTS_PER_MINUTE`, `AI_REQUESTS_PER_DAY`).
+
 ---
 
 ## Project Structure
 
 ```
-syncfusion-a2ui-showcase/
+syncfusion-a2ui-showcases/
 ├── README.md                          # This file
 │
 ├── flight-booking/                    # Flight booking showcase
@@ -313,6 +393,14 @@ syncfusion-a2ui-showcase/
 │               ├── App.tsx            # Main app (chat + A2UI surface)
 │               └── App.css            # Layout & component styles
 │
+├── sales-dashboard/                   # Sales dashboard showcase
+│   ├── README.md                      # Setup, settings, commands and API
+│   ├── .env.example                   # Settings template (copy to .env)
+│   ├── shared/                        # Component schemas, server-side checks, styling presets
+│   ├── server/                        # Node.js server: API, AI agents, query tools, A2UI streaming; serves the built web app
+│   ├── web/                           # React client: A2UI renderer, workspace, AI Builder panel
+│   └── data/                          # Sample database and app data (created locally, git-ignored)
+│
 └── <future-showcases>/                # More showcases coming soon
 ```
 
@@ -320,13 +408,18 @@ syncfusion-a2ui-showcase/
 
 ## Technology Stack
 
-### Backend (Agent)
+### Backend (Agent, Flight Booking)
 - **Framework**: [Syncfusion A2UI Agent ADK](https://github.com/syncfusion/syncfusion-a2ui-agent)
 - **Protocol**: [A2A (Agent-to-Agent)](https://a2a-protocol.org/)
 - **Server**: FastAPI + Uvicorn
 - **AI Providers**: OpenRouter, OpenAI, Anthropic, Google, Azure, Ollama
 
-### Frontend (Client)
+### Sales Dashboard
+- **Server**: Node.js 24 (TypeScript run directly), PGlite (embedded PostgreSQL), Zod; one service for the API and the web app
+- **AI**: Azure OpenAI, two calls per question (intent, then layout)
+- **Client**: React 19, Vite, TypeScript, `@syncfusion/ej2-react-a2ui`, Syncfusion Fluent 2 theme
+
+### Frontend (Client, Flight Booking)
 - **Framework**: React 18.3+
 - **Build Tool**: Vite 5.4+
 - **Language**: TypeScript
@@ -387,7 +480,10 @@ Create your UI designs visually:
 ## FAQ
 
 **Q: Do I need a Syncfusion license?**  
-A: No, the showcases are free and open source. You only need API keys for AI providers.
+A: The showcases are free to run. Without a Syncfusion license key, components show the trial banner; the Sales Dashboard reads a key from `SYNCFUSION_LICENSE_KEY` in its `.env`. You also need an API key for an AI provider.
+
+**Q: Does the Sales Dashboard send my data to the AI?**  
+A: No. The model sees only your question and the names of tables, columns and query tools. The server runs the queries and fills the numbers into the dashboard.
 
 **Q: Which AI model should I use?**  
 A: Start with `google/gemini-3.1-flash-lite` (via OpenRouter) for cost-effective testing. Upgrade to `openai/gpt-4o` for production quality.

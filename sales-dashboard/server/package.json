@@ -1,0 +1,26 @@
+{
+  "name": "@sales/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=../.env src/http/server.ts",
+    "seed": "node src/db/seed.ts",
+    "accounts": "node --env-file-if-exists=../.env src/accounts/create-accounts.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "benchmark": "node src/benchmark.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@sales/a2ui": "0.1.0",
+    "zod": "3.25.76",
+    "zod-to-json-schema": "3.25.2"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
+  }
+}

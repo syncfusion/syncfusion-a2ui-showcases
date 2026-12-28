@@ -16,7 +16,7 @@
   "dependencies": {
     "@electric-sql/pglite": "0.6.3",
     "@sales/a2ui": "0.1.0",
-    "zod": "3.25.76",
+    "zod": "4.6.6",
     "zod-to-json-schema": "3.25.2"
   },
   "devDependencies": {
